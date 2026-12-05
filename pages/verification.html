@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INTEGRIS — Integrity Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'bg-sage-mist': '#F7FAF8',
+        'sidebar-sage': '#EBF2ED',
+        'card-white': '#FFFFFF',
+        'forest-primary': '#14532D',
+        'status-success': '#15803D',
+        'status-modified': '#B91C1C',
+        'status-missing': '#9A3412',
+        'status-new': '#0369A1',
+        'text-forest': '#15241B',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#9A3412',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#14532D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#14532D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#465E50',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#0F3F22',
+        'light-on-secondary-container': '#FFFFFF',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCFCE7',
+        'light-on-tertiary-container': '#14532D',
+        'light-error': '#B91C1C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#15241B',
+        'light-surface': '#F7FAF8',
+        'light-surface-dim': '#D2E0D6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#EBF2ED',
+        'light-surface-container-low': '#FFFFFF',
+        'light-surface-container': '#EBF2ED',
+        'light-surface-container-high': '#DFEBE3',
+        'light-surface-container-highest': '#D1E2D7',
+        'light-on-surface': '#15241B',
+        'light-surface-variant': '#DFEBE3',
+        'light-on-surface-variant': '#465E50',
+        'light-outline': '#5C7365',
+        'light-outline-variant': '#C9DBD0',
+        'light-inverse-surface': '#15241B',
+        'light-inverse-on-surface': '#F7FAF8',
+        'light-inverse-primary': '#4ADE80',
+        'dark-primary': '#4ADE80',
+        'dark-on-primary': '#052E16',
+        'dark-primary-container': '#166534',
+        'dark-on-primary-container': '#DCFCE7',
+        'dark-secondary': '#CBD5E1',
+        'dark-on-secondary': '#0F172A',
+        'dark-secondary-container': '#1E293B',
+        'dark-on-secondary-container': '#F1F5F9',
+        'dark-tertiary': '#86EFAC',
+        'dark-on-tertiary': '#052E16',
+        'dark-tertiary-container': '#14532D',
+        'dark-on-tertiary-container': '#DCFCE7',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0F1A14',
+        'dark-on-background': '#ECFDF5',
+        'dark-surface': '#0F1A14',
+        'dark-surface-dim': '#0A120E',
+        'dark-surface-bright': '#1E3026',
+        'dark-surface-container-lowest': '#14221A',
+        'dark-surface-container-low': '#192B21',
+        'dark-surface-container': '#1F3529',
+        'dark-surface-container-high': '#274133',
+        'dark-surface-container-highest': '#304F3E',
+        'dark-on-surface': '#ECFDF5',
+        'dark-surface-variant': '#192B21',
+        'dark-on-surface-variant': '#B8D0C2',
+        'dark-outline': '#7D9B89',
+        'dark-outline-variant': '#2C4738',
+        'dark-inverse-surface': '#F7FAF8',
+        'dark-inverse-on-surface': '#15241B',
+        'dark-inverse-primary': '#14532D',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Saira"', 'sans-serif'],
+        'headline': ['"Saira"', 'sans-serif'],
+        'title': ['"Geologica"', 'sans-serif'],
+        'body': ['"Geologica"', 'sans-serif'],
+        'label': ['"Geologica"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'display-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Saira:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface"><div class="min-h-screen flex">    <!-- Quiet Sidebar App Shell -->
+    <aside class="w-56 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant hidden lg:flex flex-col p-gutter-md gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex items-center gap-gutter-sm px-gutter-sm pt-gutter-xs">
+        <div class="w-8 h-8 rounded bg-light-surface-container-high text-light-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_lock</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">INTEGRIS</span>
+          <span class="font-body text-body-sm text-on-success-container" data-design-text-token="body-sm">Local processing</span>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Primary navigation">
+        <a href="dashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">dashboard</span><span data-design-text-token="label-lg">Dashboard</span></a>
+        <a href="workspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">folder_open</span><span data-design-text-token="label-lg">File Workspace</span></a>
+        <a href="snapshots.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">layers</span><span data-design-text-token="label-lg">Snapshots</span></a>
+        <a href="verification.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg transition-colors duration-state-change" aria-current="page"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified_user</span><span data-design-text-token="label-lg">Integrity Verification</span></a>
+        <a href="reports.html" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">assessment</span><span data-design-text-token="label-lg">Reports</span></a>
+      </nav>
+    </aside>
+
+
+<main class="mx-auto flex-1 p-gutter-xl lg:pl-12 flex flex-col gap-gutter-xl max-w-6xl"><header class="flex flex-wrap items-center justify-between gap-gutter-md"><div class="flex flex-col gap-gutter-xs"><h1 class="font-headline text-headline-lg">Integrity Verification</h1><p class="font-body text-body-md text-light-on-surface-variant">Compare a current file set against a saved baseline using SHA-256.</p></div></header>
+<section class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-lg grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"><div class="flex flex-col gap-2"><label for="baseline-select" class="text-sm">Baseline snapshot</label><select id="baseline-select" class="rounded border border-light-outline-variant bg-white px-3 py-2"><option value="">Loading snapshots…</option></select></div><div class="flex flex-col gap-2"><span class="text-sm">Current files</span><div class="flex flex-wrap gap-2"><button id="choose-current-files" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-highest">Choose files</button><button id="choose-current-folder" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-high border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-highest">Choose folder</button></div><input id="current-files" type="file" multiple class="hidden"><input id="current-folder" type="file" webkitdirectory directory multiple class="hidden"><p id="current-selection" class="text-xs text-light-on-surface-variant">No current files selected.</p></div><div class="md:col-span-2 text-sm text-light-on-surface-variant">Important: select the complete same folder structure used for the snapshot. If you select only some files, the remaining baseline paths will correctly appear as missing.</div><div class="md:col-span-2 flex items-center gap-3"><button id="run-verification" class="px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:opacity-90 disabled:opacity-50" disabled>Verify files</button><span id="verify-progress" class="text-sm text-light-on-surface-variant" aria-live="polite"></span></div></section>
+<section id="verification-output" class="bg-light-surface-container-low border border-light-outline-variant rounded-md overflow-hidden"><div class="p-gutter-lg"><h2 class="font-headline text-headline-md">Verification results</h2><p id="verification-summary" class="text-sm text-light-on-surface-variant mt-1">No verification has been run in this session yet.</p></div><div id="result-counts" class="grid grid-cols-2 md:grid-cols-4 gap-2 px-gutter-lg pb-gutter-lg"></div><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="bg-light-surface-container border-y border-light-outline-variant"><tr><th class="p-3">Path</th><th class="p-3">Status</th><th class="p-3">Baseline SHA-256</th><th class="p-3">Current SHA-256</th></tr></thead><tbody id="verification-results"><tr><td colspan="4" class="p-4 text-light-on-surface-variant">Results will appear here.</td></tr></tbody></table></div></section></main></div><div id="toast" role="status" aria-live="polite"></div><script type="module" src="../js/pages/verification.js"></script></body></html>

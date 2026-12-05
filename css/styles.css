@@ -1,0 +1,20 @@
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; background: #F7FAF8; color: #15241B; font-family: 'Geologica', sans-serif; }
+main { min-width: 0; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+#toast { position: fixed; z-index: 100; right: 1.25rem; bottom: 1.25rem; max-width: min(90vw, 34rem); padding: .85rem 1.1rem; border-radius: 10px; background: #15241B; color: white; box-shadow: 0 8px 28px #10231830; opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast[data-type="error"] { background: #991B1B; }
+#toast[data-type="success"] { background: #14532D; }
+.drop-active { outline: 2px solid #14532D; background: #EBF2ED; }
+.status-pill { display: inline-flex; padding: .2rem .55rem; border-radius: 999px; font-size: .75rem; white-space: nowrap; }
+.status-unchanged { color: #14532D; background: #DCFCE7; }
+.status-modified { color: #991B1B; background: #FEE2E2; }
+.status-missing { color: #78350F; background: #FEF3C7; }
+.status-new { color: #0C4A6E; background: #E0F2FE; }
+.font-mono { font-family: 'Red Hat Mono', monospace; }
+@media (max-width: 1023px) { aside { display: none !important; } main { padding: 1.1rem !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
