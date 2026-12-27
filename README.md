@@ -1,4 +1,4 @@
-# INTEGRIS — Browser-only File Integrity Checker
+# INTEGRIS - Browser-only File Integrity Checker
 
 INTEGRIS creates SHA-256 baselines for files and later compares a selected current file set against a saved baseline. All file hashing happens in the browser. There is no backend and no file upload.
 
